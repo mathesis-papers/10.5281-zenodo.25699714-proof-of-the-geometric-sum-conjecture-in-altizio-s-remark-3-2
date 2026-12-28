@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of the geometric sum conjecture in Altizio's Remark 3(2)},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Geometric sums on a closed disk; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the geometric sum conjecture in Altizio's Remark 3(2)}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Altizio's conjecture (arXiv:2511.03847v1, \S4.3, Remark~3(2),
+p.~19) that the modulus of the sum of the first $n$ powers of $z$,
+starting with $1$, is at least $\min(n,2\pi)$ for $|z-2|\le1$.
+The proof adds the squared radial and angular contributions to $|z^n-1|^2$
+and uses the arithmetic-geometric mean inequality near the first full turn.
+The minimum equals $n$ exactly for $1\le n\le11$ and is $2\pi+4\pi^3/n+O(n^{-2})$ as $n\to\infty$.
+\end{abstract}
+
+\section{The conjecture}
+
+In studying the zeros of Stern polynomials, Altizio \cite[\S2, p.~4,
+and \S3, p.~9]{A} writes
+\[
+   (z)_n=1+z+\cdots+z^{n-1},\qquad B=\{z\in\mathbb C:|z-2|\le1\}.
+\]
+Altizio proves $|(z)_n|\ge\min(n,11/2)$ on $B$ \cite[Theorem~8, p.~16]{A}
+and writes in \cite[\S4.3, Remark~3(2), p.~19]{A},
+``We conjecture the stronger bound $|(z)_n|\ge\min(n,2\pi)$.''
+
+\begin{theorem}\label{thm}
+For every positive integer $n$ and every complex number $z$ with $|z-2|\le1$,
+\[
+  \left|\sum_{k=0}^{n-1}z^k\right|\ge\min(n,2\pi).
+\]
+\end{theorem}
+
+Altizio takes the maximum of two estimates in \cite[(4.11), p.~18]{A}.
+Near a full turn the angular estimate becomes small just as the radial
+estimate approaches the desired constant. We retain both
+contributions in a single identity. Shunshun Ma's AI-assisted study of Stern zeros
+uses the same identity in a thin region near $1$ \cite[\S4, pp.~5--6, phase region I]{M}.
+Here we balance the two terms near the first full turn.
+
+\begin{proof}
+The zeros of $(z)_n$ are the $n$th roots of unity other than $1$.
+Since $B$ meets the unit circle only at $1$ and $(1)_n=n$, the maximum
+modulus principle applied to $1/(z)_n$ reduces the proof to $\partial B$.
+For $z\ne1$ on this circle put $s=|z-1|$, $r=|z|$ and $\theta=|\arg z|$.
+Expanding $|z-2|^2=1$ gives
+\begin{equation}\label{coord}
+ \Re z=1+s^2/2,\qquad r^2=1+2s^2,\qquad
+ |\Im z|^2=s^2(1-s^2/4).
+\end{equation}
+
+\emph{Lengths up to eleven.}
+With $u=s^2$, let $T_j=z^j+\bar z^j$. The numbers $z,\bar z$ have
+sum $2+u$ and product $1+2u$, so
+\[
+ T_0=2,\quad T_1=2+u,\quad T_{j+2}=(2+u)T_{j+1}-(1+2u)T_j.
+\]
+Since $u|(z)_n|^2=(1+2u)^n+1-T_n$, substitution gives the following
+coefficients, in ascending powers of $u$. In each row the constant term
+is $n^2$ and the other coefficients are nonnegative.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n & \multicolumn{11}{c}{\text{Coefficients of } |(z)_n|^2}\\
+ \hline
+ 1&1\\
+ 2&4&3\\
+ 3&9&12&7\\
+ 4&16&28&32&15\\
+ 5&25&50&85&80&31\\
+ 6&36&75&172&246&192&63\\
+ 7&49&98&294&574&679&448&127\\
+ 8&64&112&448&1132&1808&1800&1024&255\\
+ 9&81&108&630&1998&4041&5394&4617&2304&511\\
+ 10&100&75&840&3270&8024&13445&15380&11530&5120&1023\\
+ 11&121&0&1089&5082&14641&29502&42240&42262&28171&11264&2047
+\end{array}
+\]
+Thus $|(z)_n|\ge n$ for $1\le n\le11$.
+
+\emph{Lengths $n\ge12$.}
+Put $x=ns$ and $a=2\pi$. Taking the squared modulus of
+$(z-1)(z)_n=z^n-1$ gives
+\begin{equation}\label{split}
+ |(z)_n|^2=\left(\frac{r^n-1}{s}\right)^2
+             +\frac{4r^n}{s^2}\sin^2(n\theta/2).
+\end{equation}
+For the radial term we use the quadratic estimate in the proof of
+Altizio's Proposition~7 \cite[p.~17]{A}, keeping $u=s^2$ as the variable.
+Indeed, the third derivative of $(1+2u)^{n/2}$ is nonnegative on $u\ge0$.
+Thus by Taylor's formula at zero and \eqref{coord},
+\begin{equation}\label{rad}
+ \frac{r^n-1}{s}\ge ns+\frac{n(n-2)}{2}s^3
+ =x+\frac{n-2}{2n^2}x^3 .
+\end{equation}
+This suffices if $x\ge a$.
+
+For $0<x<a$ we have $s<1$ and
+$\theta\le\tan\theta=|\Im z|/\Re z\le s$.
+Also, by \eqref{coord},
+\[
+ r^n\theta^2\ge r^n\sin^2\theta
+ =s^2 r^{n-2}(1-s^2/4)\ge s^2,
+\]
+since $r^{n-2}\ge1+2s^2$ and
+$(1+2s^2)(1-s^2/4)\ge1$.
+Since $n\theta/2=(\theta/s)(x/2)$ and $0\le\theta/s\le1$,
+concavity of sine on $[0,\pi]$ gives
+$\sin(n\theta/2)\ge(\theta/s)\sin(x/2)$.
+Consequently \eqref{split} and \eqref{rad} yield
+\begin{equation}\label{both}
+ |(z)_n|^2\ge x^2+\frac{n-2}{n^2}x^4+
+               \frac{4n^2}{x^2}\sin^2(x/2).
+\end{equation}
+If $x\le\pi$, then $\sin(x/2)\ge x/\pi$, so
+$|(z)_n|\ge2n/\pi>2\pi$ since $\pi^2<10$.
+
+Finally let $\pi<x<a$ and put $d=a-x$.
+Now $\sin(x/2)=\sin(d/2)\ge d/\pi$. By the arithmetic-geometric mean
+inequality, the last two terms in \eqref{both} contribute at least
+\[
+ 2\sqrt{\frac{n-2}{n^2}x^4\cdot\frac{4n^2 d^2}{\pi^2 x^2}}
+ =\frac{4\sqrt{n-2}}{\pi}xd > 3xd \ge (a+x)d=a^2-x^2 .
+\]
+Here $4\sqrt{10}>3\pi$ and $a\le2x$. This proves the theorem.
+\end{proof}
+
+\newpage
+\section{When is the minimum attained at one?}
+
+\begin{corollary}
+For a positive integer $n$, the minimum of
+$|1+z+\cdots+z^{n-1}|$ on $|z-2|\le1$ equals $n$ if and only if
+$n\le11$. For $2\le n\le11$, only $z=1$ attains it.
+\end{corollary}
+
+\begin{proof}
+The table gives the lower bound for $n\le11$, with equality at $1$.
+For $2\le n\le11$ some nonconstant coefficient is positive, so no other
+boundary point gives equality. The reciprocal is nonconstant, excluding
+an interior maximum.
+
+For fixed $n\ge12$ put $w=z-1$ on the circle and $u=|w|^2$.
+Then $w+\bar w=u$ and $w^2+\bar w^2=u^2-2u$. Expanding
+$(1+w)_n=n+\binom n2 w+\binom n3 w^2+O(|w|^3)$ gives
+\[
+ |(1+w)_n|^2=n^2+
+ \left[n\binom n2+\binom n2^2-2n\binom n3\right]u+O(u^{3/2}).
+\]
+The coefficient is $n^2(n-1)(11-n)/12<0$, so boundary points sufficiently
+close to $1$ and distinct from it give a smaller value.
+\end{proof}
+
+\section{Sharpness}
+
+\begin{corollary}\label{asymptotic}
+For each positive integer $n$, let
+$m_n=\min_{z\in\mathbb C,\ |z-2|\le1}|1+z+\cdots+z^{n-1}|$.
+As $n\to\infty$,
+\[
+   m_n=2\pi+\frac{4\pi^3}{n}+O(n^{-2}).
+\]
+In particular, $2\pi$ is the largest constant $C$ for which
+$m_n\ge\min(n,C)$ for all positive integers $n$.
+\end{corollary}
+
+\begin{proof}
+Keep $a=2\pi$ and the boundary coordinates from the proof of
+Theorem~\ref{thm}. We first bound $m_n^2$ from below.
+For $x\ge a$, squaring \eqref{rad} gives at least
+$F_n(a)$, where $F_n(t)=t^2+(n-2)t^4/n^2$.
+At $z=1$ or for $0<x\le\pi$ the bound $2n/\pi$ for the modulus
+also suffices for all large $n$.
+For $\pi<x<a$, equation~\eqref{both} gives
+\[
+ |(z)_n|^2\ge F_n(x)+c n^2(a-x)^2,\qquad c=\frac{4}{\pi^2a^2}.
+\]
+On $[0,a]$, $0\le F_n'\le L=2a+4a^3$ for $n\ge 2$. Hence the right side
+is at least $F_n(a)-L^2/(4cn^2)$ by completing the square in $a-x$.
+Since the minimum occurs on the boundary, we obtain
+\[
+ m_n^2\ge a^2+a^4/n-K/n^2
+\]
+for a constant $K$ and all sufficiently large $n$.
+
+For the upper bound, take $z=2-e^{-ia/n}$ on the circle, corresponding
+to $t=2\pi$ in Altizio's boundary parametrization \cite[p.~16]{A}
+up to conjugation.
+Then $s=2\sin(a/(2n))=a/n+O(n^{-3})$ and
+$\theta=\arctan(\sin(a/n)/(2-\cos(a/n)))=a/n+O(n^{-3})$.
+Using \eqref{coord}, we have
+\[
+ n\log r=\tfrac n2\log(1+2s^2)=a^2/n+O(n^{-3}),\qquad
+ r^n-1=a^2/n+a^4/(2n^2)+O(n^{-3}).
+\]
+Thus $(r^n-1)/s=a+a^3/(2n)+O(n^{-2})$.
+Since $n\theta=a+O(n^{-2})$, the second term in \eqref{split}
+is $O(n^{-2})$. This gives $m_n^2\le a^2+a^4/n+O(n^{-2})$.
+Taking square roots proves the expansion. Theorem~\ref{thm} gives
+admissibility of $a$, and the limit excludes every $C>a$.
+\end{proof}
+
+\newpage
+\section{Growth along a horizontal line}
+
+Altizio's Lemma~1 \cite[p.~12]{A} gives monotonicity in the real part.
+In \cite[\S6, p.~25]{A} Altizio suggests strengthening this comparison by a
+factor ``greater than $1$.'' Keeping track of the increase in each
+distance in Altizio's proof of Lemma~1 gives such a factor whenever strict growth is possible.
+
+\begin{corollary}
+Let $n\ge2$ be an integer, let $x>x_0\ge1$ and $y$ be real, and put
+$G_n(z)=\sum_{k=0}^{n-1}z^k$ for $z\in\mathbb C$. Then
+\[
+ \frac{|G_n(x+iy)|}{|G_n(x_0+iy)|}
+ \ge
+ \left(1+\frac{(x-x_0)(x+x_0-2\cos(2\pi/n))}
+                    {(1+|x_0+iy|)^2}\right)^{(n-1)/2}>1.
+\]
+For $n=1$ or $x=x_0\ge1$ the ratio is $1$.
+\end{corollary}
+
+\begin{proof}
+Each $n$th root of unity $\zeta\ne1$ satisfies
+$\Re\zeta\le\cos(2\pi/n)<1$. Hence
+\[
+ \frac{|x+iy-\zeta|^2}{|x_0+iy-\zeta|^2}
+ =1+\frac{(x-x_0)(x+x_0-2\Re\zeta)}{|x_0+iy-\zeta|^2}.
+\]
+The denominator on the right is positive and at most $(1+|x_0+iy|)^2$.
+Multiply over the $n-1$ roots of the monic polynomial $G_n$ and take
+square roots. The two equality cases follow by substitution.
+\end{proof}
+
+\paragraph{Scope.}
+Altizio's Remark~4 \cite[p.~20]{A} concerns the normalized quantity
+$|(z)_n/z|$. The cutoff and expansion here concern $|(z)_n|$.
+
+\paragraph{Formal statement.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/4df6b4937b9bb97ca54014f7b17c21f9aa2d8005/D5/S3/Zeros/AltizioStrongDiskBound.lean}{\texttt{AltizioStrongDiskBound.result}}
+proves Theorem~\ref{thm} for every positive length on the closed disk.
+Its proof uses polynomial identities through length $15$.
+The table above gives exact polynomial identities through length $11$.
+The analytic proof here starts at length $12$. Corollaries~2--4 have written proofs.
+This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\begin{thebibliography}{9}
+\bibitem{A} David Altizio, \emph{Zeros of Stern polynomials in the complex plane},
+\href{https://arxiv.org/abs/2511.03847v1}{arXiv:2511.03847v1} (2025).
+\href{https://doi.org/10.48550/arXiv.2511.03847}{doi:10.48550/arXiv.2511.03847}.
+\bibitem{M} Shunshun Ma, \emph{A computer-assisted proof of the half-plane
+conjecture for Stern polynomials}, Zenodo, 25 October 2026.
+\href{https://doi.org/10.5281/zenodo.23639859}{doi:10.5281/zenodo.23639859}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

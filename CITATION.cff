@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Proof of the geometric sum conjecture in Altizio's Remark 3(2)"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-27"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/altizio-2025-strong-geometric-sum-disk-bound?version=2"
+license: "CC-BY-4.0"

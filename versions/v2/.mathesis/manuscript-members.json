@@ -1,0 +1,16 @@
+{
+  "archive_bytes": 4935,
+  "archive_sha256": "dc68686fe363f6f5c25f2d0d03cf25909253ec9e933e18866adb090bf40f07ad",
+  "format": "zip",
+  "gap": null,
+  "members": {
+    "versions/v2/manuscript/note.tex": {
+      "archive_path": "note.tex",
+      "bytes": 10746,
+      "sha256": "cd12f68c59e9025593824364bc59ea1b46c1f607601b4a19cdacf6845ca2c0f3"
+    }
+  },
+  "schema": "mathesis.manuscript-members.v1",
+  "state": "available",
+  "version": 2
+}
