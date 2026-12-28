@@ -5,13 +5,15 @@
 We prove Altizio's conjecture (arXiv:2511.03847v1, §4.3, Remark 3(2), p. 19) that the modulus of the sum of the first n powers of z, starting with 1, is at least min(n, 2π) for |z−2| ≤ 1. The proof adds the squared radial and angular contributions to |zⁿ−1|² and uses the arithmetic-geometric mean inequality near the first full turn. The minimum equals n exactly for 1 ≤ n ≤ 11 and is 2π + 4π³/n + O(n⁻²) as n → ∞.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25699715](https://doi.org/10.5281/zenodo.25699715)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25699714](https://doi.org/10.5281/zenodo.25699714)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [altizio-2025-strong-geometric-sum-disk-bound](https://mathesis-omega-research.apps.chrono-ai.fun/papers/altizio-2025-strong-geometric-sum-disk-bound?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of the geometric sum conjecture in Altizio's Remark 3(2). Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/altizio-2025-strong-geometric-sum-disk-bound?version=2
+Haobo Ma, Wenlin Zhang (2026). Proof of the geometric sum conjecture in Altizio's Remark 3(2). Mathesis, version 2. https://doi.org/10.5281/zenodo.25699715
 
 ## Statement progress
 
